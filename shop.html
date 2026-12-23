@@ -1,0 +1,142 @@
+<title>ร้านวงจรดี</title>
+<meta name="claude:search" content="เว็บร้านค้าตัวอย่างขายอุปกรณ์อิเล็กทรอนิกส์ภาษาไทย ค้นหาและกรองสินค้า ใส่ตะกร้า และชำระเงินแบบจำลอง Electronics online store demo with cart and checkout.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Chakra+Petch:wght@500;700&display=swap">
+<style>
+/* layout: top bar, short intro, filter chips, product grid, cart drawer with 3 steps */
+:root{--bg:#050a14;--card:#0b1424;--fg:#e6f4ff;--mute:#8ea6c4;--line:#1d3354;--accent:#22d3ee;--on:#03141a;--hi:#a78bfa;--art:#0f1d33;--glow:rgba(34,211,238,.35);--gridline:rgba(34,211,238,.07);--body:'IBM Plex Sans Thai',system-ui,sans-serif;--num:'Chakra Petch','IBM Plex Sans Thai',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:7px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.logo{font-weight:700;font-size:20px;margin-right:auto}.logo i{display:inline-block;width:12px;height:12px;background:var(--hi);border-radius:3px;margin-right:8px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-width:0}
+#q{width:220px;flex:1 1 140px;max-width:300px}
+h1{font-size:28px;line-height:1.35;margin:24px 0 4px}.sub{color:var(--mute);margin:0 0 16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#sort{width:auto;margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.art{background:var(--art);border-radius:6px;aspect-ratio:4/3;display:grid;place-items:center}
+.art svg{width:88%}.thumb{width:64px;flex:none}
+.p h3{margin:4px 0 0;font-size:16px}.p p{margin:0;color:var(--mute);font-size:13px;flex:1}
+.price{font:700 20px var(--num);font-variant-numeric:tabular-nums}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(440px,100%);max-width:100%;border:0;padding:0;background:var(--card);color:var(--fg)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.pane{padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item{border-bottom:1px solid var(--line);padding-bottom:10px}.qty button{padding:2px 11px}.qty b{display:inline-block;min-width:28px;text-align:center}
+.total{font-size:18px;font-weight:700}
+label{display:block;font-size:13px;font-weight:500}
+.pay label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:10px;font-size:15px;margin-bottom:6px}.pay input{width:auto}
+.agree{display:flex;gap:8px;align-items:flex-start}.agree input{width:auto;margin-top:4px}
+.note{background:var(--art);border-radius:6px;padding:10px;font-size:13px}
+.err{color:var(--fg);border-left:4px solid var(--hi);padding-left:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:6px;z-index:20;width:max-content;max-width:90%}
+/* hi-tech layer */
+body{background-image:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px);background-size:32px 32px}
+.logo,h1,h2,.p h3{font-family:var(--num);letter-spacing:.02em}
+.logo i{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+header{border-bottom-color:var(--accent);box-shadow:0 8px 20px -14px var(--accent)}
+h1{font-size:30px;text-shadow:0 0 18px var(--glow)}
+button{border-radius:3px;transition:box-shadow .2s,border-color .2s}
+button:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+input,select,textarea{border-radius:3px}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on);border-color:var(--accent);box-shadow:0 0 14px var(--glow)}
+.p{border-radius:2px;position:relative;transition:border-color .2s,box-shadow .2s,transform .2s}
+.p::before,.p::after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--accent);pointer-events:none}
+.p::before{top:-1px;left:-1px;border-width:2px 0 0 2px}.p::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.p:hover{border-color:var(--accent);box-shadow:0 0 24px var(--glow);transform:translateY(-3px)}
+.art{background:radial-gradient(circle at 50% 55%,var(--glow),transparent 65%),var(--art)}
+.art svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.price{color:var(--accent)}
+dialog{border-left:1px solid var(--accent);box-shadow:-10px 0 30px var(--glow)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.p:hover{transform:none}}
+.sws{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:30px}.sws .sw{width:24px;height:24px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--mute)}.sws .sw[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}.sws small{color:var(--mute)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><linearGradient id="g-black" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5261"/><stop offset=".45" stop-color="#232833"/><stop offset="1" stop-color="#0c0f15"/></linearGradient><linearGradient id="g-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset=".45" stop-color="#b9c1cc"/><stop offset="1" stop-color="#7c8694"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6c93d6"/><stop offset=".45" stop-color="#2c4f92"/><stop offset="1" stop-color="#16294f"/></linearGradient><linearGradient id="g-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd3dc"/><stop offset=".45" stop-color="#e59aaa"/><stop offset="1" stop-color="#a85f70"/></linearGradient><linearGradient id="g-sand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eee2cc"/><stop offset=".45" stop-color="#c5b293"/><stop offset="1" stop-color="#85745a"/></linearGradient><linearGradient id="g-purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b99be8"/><stop offset=".45" stop-color="#7351ad"/><stop offset="1" stop-color="#3f2a66"/></linearGradient><linearGradient id="g-graphite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#777e88"/><stop offset=".45" stop-color="#444a54"/><stop offset="1" stop-color="#23272e"/></linearGradient><linearGradient id="g-pale" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#d6dae0"/><stop offset="1" stop-color="#9aa1ab"/></linearGradient><linearGradient id="g-midnight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5b78"/><stop offset=".45" stop-color="#1f2a40"/><stop offset="1" stop-color="#0c111d"/></linearGradient><linearGradient id="g-starlight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".45" stop-color="#e6dccb"/><stop offset="1" stop-color="#aca08c"/></linearGradient></svg>
+<div class="wrap">
+<header><span class="logo"><i></i>วงจรดี</span><input id="q" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า"><button id="reg">สมัครสมาชิก</button><button class="primary" id="open">ตะกร้า (<span id="count">0</span>)</button></header>
+<h1>อุปกรณ์อิเล็กทรอนิกส์สำหรับโต๊ะทำงานและการเดินทาง</h1>
+<p class="sub">ส่งฟรีเมื่อซื้อครบ ฿2,000 · เว็บตัวอย่าง ยังไม่เปิดขายจริง ราคาอ้างอิง ธ.ค. 2026 และภาพเป็นภาพประกอบ</p>
+<div class="bar"><div id="cats" class="bar" style="margin:0"></div><select id="sort" aria-label="เรียงลำดับ"><option value="0">แนะนำ</option><option value="1">ราคาต่ำไปสูง</option><option value="-1">ราคาสูงไปต่ำ</option></select></div>
+<div id="grid"></div>
+</div>
+<dialog id="dlg" aria-label="ตะกร้า ชำระเงิน และสมาชิก"><div class="pane" id="pane"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const ICON={"head": "<path d=\"M55 90V70a45 45 0 0 1 90 0v20\" fill=\"none\" stroke=\"url(#body)\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M66 68a34 34 0 0 1 68 0\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"78\" width=\"34\" height=\"52\" rx=\"15\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"126\" y=\"78\" width=\"34\" height=\"52\" rx=\"15\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"68\" y=\"84\" width=\"11\" height=\"40\" rx=\"5\" fill=\"#0a1220\" stroke=\"#2b405f\"/><rect x=\"121\" y=\"84\" width=\"11\" height=\"40\" rx=\"5\" fill=\"#0a1220\" stroke=\"#2b405f\"/><circle cx=\"55\" cy=\"104\" r=\"8\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"145\" cy=\"104\" r=\"8\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>", "bud": "<rect x=\"50\" y=\"80\" width=\"100\" height=\"52\" rx=\"24\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><path d=\"M52 100h96\" stroke=\"#0a1220\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"115\" r=\"3\" fill=\"#22d3ee\"/><g transform=\"rotate(-18 72 45)\"><rect x=\"66\" y=\"42\" width=\"12\" height=\"36\" rx=\"6\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><circle cx=\"72\" cy=\"42\" r=\"17\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><circle cx=\"72\" cy=\"42\" r=\"8\" fill=\"#0a1220\" stroke=\"#2b405f\"/><circle cx=\"72\" cy=\"42\" r=\"8\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g><g transform=\"rotate(18 128 45)\"><rect x=\"122\" y=\"42\" width=\"12\" height=\"36\" rx=\"6\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><circle cx=\"128\" cy=\"42\" r=\"17\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><circle cx=\"128\" cy=\"42\" r=\"8\" fill=\"#0a1220\" stroke=\"#2b405f\"/><circle cx=\"128\" cy=\"42\" r=\"8\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g>", "spk": "<rect x=\"60\" y=\"14\" width=\"80\" height=\"122\" rx=\"28\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"68\" y=\"26\" width=\"64\" height=\"98\" rx=\"22\" fill=\"#0a1220\" stroke=\"#2b405f\"/><circle cx=\"100\" cy=\"92\" r=\"25\" fill=\"url(#body)\"/><circle cx=\"100\" cy=\"92\" r=\"19\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"100\" cy=\"92\" r=\"8\" fill=\"#22d3ee\"/><circle cx=\"100\" cy=\"46\" r=\"11\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><circle cx=\"100\" cy=\"46\" r=\"5\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>", "key": "<path d=\"M26 44h148l8 74H18z\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"28\" y=\"49\" width=\"144\" height=\"63\" rx=\"4\" fill=\"#22d3ee\" opacity=\".18\"/><rect x=\"32.0\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#22d3ee\"/><rect x=\"44.4\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"56.8\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"69.2\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"81.6\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"94.0\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"106.4\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"118.8\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"131.2\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"143.6\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"156.0\" y=\"52\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"35.0\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"47.4\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"59.8\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"72.2\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"84.6\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"97.0\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"109.4\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"121.8\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"134.2\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"146.6\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"159.0\" y=\"64\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"39.0\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"51.4\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"63.8\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"76.2\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"88.6\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"101.0\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"113.4\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"125.8\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"138.2\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"150.6\" y=\"76\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#22d3ee\"/><rect x=\"44.0\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"56.4\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"68.8\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"81.2\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"93.6\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"106.0\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"118.4\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"130.8\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"143.2\" y=\"88\" width=\"10\" height=\"9\" rx=\"2\" fill=\"#0f1b30\"/><rect x=\"68\" y=\"100\" width=\"62\" height=\"8\" rx=\"2\" fill=\"#0f1b30\"/><path d=\"M20 122h160\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>", "mouse": "<rect x=\"65\" y=\"16\" width=\"70\" height=\"118\" rx=\"35\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><path d=\"M100 17v50M66 64q34 10 68 0\" fill=\"none\" stroke=\"#0a1220\" stroke-width=\"2\"/><rect x=\"95\" y=\"30\" width=\"10\" height=\"24\" rx=\"5\" fill=\"#0a1220\" stroke=\"#2b405f\"/><path d=\"M100 35v13\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M72 104q28 30 56 0\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>", "bat": "<rect x=\"55\" y=\"16\" width=\"90\" height=\"120\" rx=\"14\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"65\" y=\"28\" width=\"70\" height=\"96\" rx=\"8\" fill=\"#0a1220\" stroke=\"#2b405f\"/><path d=\"M106 45L84 79h15l-6 29 24-37h-15z\" fill=\"#22d3ee\"/><circle cx=\"82\" cy=\"116\" r=\"2.5\" fill=\"#22d3ee\"/><circle cx=\"94\" cy=\"116\" r=\"2.5\" fill=\"#22d3ee\"/><circle cx=\"106\" cy=\"116\" r=\"2.5\" fill=\"#22d3ee\"/><circle cx=\"118\" cy=\"116\" r=\"2.5\" fill=\"#2b405f\"/>", "plug": "<rect x=\"78\" y=\"10\" width=\"10\" height=\"34\" rx=\"2\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"112\" y=\"10\" width=\"10\" height=\"34\" rx=\"2\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"52\" y=\"38\" width=\"96\" height=\"98\" rx=\"18\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"64\" y=\"84\" width=\"72\" height=\"40\" rx=\"8\" fill=\"#0a1220\" stroke=\"#2b405f\"/><rect x=\"76\" y=\"92\" width=\"22\" height=\"8\" rx=\"4\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"102\" y=\"92\" width=\"22\" height=\"8\" rx=\"4\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><rect x=\"88\" y=\"108\" width=\"24\" height=\"10\" rx=\"1\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><text x=\"100\" y=\"68\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#e6f4ff\">65W GaN</text>", "watch": "<rect x=\"80\" y=\"4\" width=\"40\" height=\"142\" rx=\"12\" fill=\"#0a1220\" stroke=\"#2b405f\"/><rect x=\"60\" y=\"34\" width=\"80\" height=\"84\" rx=\"22\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"140\" y=\"62\" width=\"7\" height=\"22\" rx=\"3\" fill=\"url(#body)\" stroke=\"#5b7394\" stroke-width=\"1\"/><rect x=\"68\" y=\"42\" width=\"64\" height=\"68\" rx=\"15\" fill=\"#030811\"/><text x=\"100\" y=\"70\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#e6f4ff\">10:08</text><path d=\"M74 90h14l6-12 9 22 7-15 4 5h12\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>"};
+const COL={"black": ["ดำ", "#1c1f27"], "silver": ["เงิน", "#cfd5dd"], "blue": ["น้ำเงิน", "#3563b5"], "pink": ["ชมพู", "#eda6b5"], "sand": ["ทราย", "#cfbd9d"], "purple": ["ม่วง", "#8a63c9"], "graphite": ["กราไฟต์", "#50565f"], "pale": ["เทาอ่อน", "#e3e6ea"], "midnight": ["มิดไนท์", "#253049"], "starlight": ["สตาร์ไลท์", "#ece3d3"]},CS={"1": ["black", "blue", "pink", "sand"], "2": ["black", "silver"], "3": ["black", "blue", "purple", "pink", "sand"], "4": ["black"], "5": ["graphite", "pale"], "6": ["blue"], "7": ["black"], "8": ["midnight", "starlight"]},sel={};
+const ci=k=>+String(k).split("-")[1]||0,cn=(id,i)=>CS[id][i];
+const pic=(p,i=0)=>`<svg viewBox="0 0 200 150" role="img" aria-label="ภาพประกอบ ${p.name} สี${COL[cn(p.id,i)][0]}"><ellipse cx="100" cy="140" rx="62" ry="6" fill="#22d3ee" opacity=".18"/>${ICON[p.icon].replaceAll("url(#body)",`url(#g-${cn(p.id,i)})`)}</svg>`;
+const P=[
+[1,'Sony WH-1000XM6','เสียง','head',10290,'หูฟังครอบหูไร้สาย ตัดเสียงรบกวน'],
+[2,'Sony WF-1000XM6','เสียง','bud',11990,'หูฟังทรูไวร์เลส ตัดเสียงรบกวน'],
+[3,'JBL Flip 7','เสียง','spk',5190,'ลำโพงบลูทูธพกพา กันน้ำกันฝุ่น'],
+[4,'Keychron K2 HE','คอมพิวเตอร์','key',4590,'คีย์บอร์ด 75% สวิตช์แม่เหล็ก'],
+[5,'Logitech MX Master 4','คอมพิวเตอร์','mouse',3790,'เมาส์ไร้สายสำหรับงานละเอียด'],
+[6,'Anker Zolo 20000mAh 30W','พลังงาน','bat',1699,'พาวเวอร์แบงก์ มีสาย USB-C ในตัว'],
+[7,'Anker 735 GaNPrime 65W','พลังงาน','plug',1099,'ที่ชาร์จ 3 พอร์ต'],
+[8,'Apple Watch SE 3','อุปกรณ์สวมใส่','watch',8500,'ราคาเริ่มต้น สมาร์ตวอตช์จาก Apple']
+].map(a=>({id:a[0],name:a[1],cat:a[2],icon:a[3],price:a[4],desc:a[5]}));
+const $=s=>document.querySelector(s),baht=n=>'฿'+n.toLocaleString('th-TH',{maximumFractionDigits:2});
+const byId=id=>P.find(p=>p.id==parseInt(id));
+let member=null,reg={},cart={},cat='ทั้งหมด',step='cart',order=null,pay='promptpay',form={},err='',timer;
+try{const s=JSON.parse(localStorage.getItem('cart'))||{};for(const k in s)if(/^\d+-\d+$/.test(k)&&byId(k)&&CS[parseInt(k)][ci(k)]&&s[k]>0&&s[k]<=10)cart[k]=Math.floor(s[k])}catch(e){}
+function totals(){const sub=Object.entries(cart).reduce((t,[k,q])=>t+byId(k).price*q,0);const ship=!sub||sub>=2000?0:60;return{sub,ship,total:sub+ship}}
+function save(){try{localStorage.setItem('cart',JSON.stringify(cart))}catch(e){}$('#count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function grid(){
+const q=$('#q').value.trim().toLowerCase(),s=+$('#sort').value;
+let l=P.filter(p=>(cat=='ทั้งหมด'||p.cat==cat)&&(p.name+p.desc+p.cat).toLowerCase().includes(q));
+if(s)l.sort((a,b)=>(a.price-b.price)*s);
+$('#grid').innerHTML=l.map(p=>`<article class="p"><div class="art">${pic(p,sel[p.id]||0)}</div><h3>${p.name}</h3><p>${p.desc}</p><div class="sws">${CS[p.id].map((c,i)=>`<button class="sw" data-sw="${p.id}-${i}" style="--c:${COL[c][1]}" aria-label="สี${COL[c][0]}" aria-pressed="${i==(sel[p.id]||0)}"></button>`).join('')}<small>สี${COL[cn(p.id,sel[p.id]||0)][0]}</small></div><div class="row"><span class="price">${baht(p.price)}</span><button class="primary" data-add="${p.id}-${sel[p.id]||0}">ใส่ตะกร้า</button></div></article>`).join('')||'<p>ไม่พบสินค้า ลองใช้คำค้นอื่น</p>';
+$('#cats').innerHTML=['ทั้งหมด',...new Set(P.map(p=>p.cat))].map(c=>`<button class="chip" data-cat="${c}" aria-pressed="${c==cat}">${c}</button>`).join('')}
+const sums=t=>`<div class="row"><span>ค่าสินค้า</span><span>${baht(t.sub)}</span></div><div class="row"><span>ค่าจัดส่ง</span><span>${t.ship?baht(t.ship):'ฟรี'}</span></div><div class="row total"><span>ยอดรวม</span><span>${baht(t.total)}</span></div><small>ราคารวม VAT 7% แล้ว (${baht(Math.round(t.total*700/107)/100)})</small>`;
+const head=t=>`<div class="row"><h2 style="margin:0">${t}</h2><button data-act="close" type="button">ปิด</button></div>`;
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const PAY={promptpay:'พร้อมเพย์ (QR)',card:'บัตรเครดิต / เดบิต',cod:'เก็บเงินปลายทาง'};
+function regView(){
+if(member)return head('บัญชีของฉัน')+`<p>สวัสดีคุณ <b>${esc(member.name)}</b><br>${esc(member.email)}<br>${esc(member.tel)}</p><div class="note">บัญชีทดลอง เก็บอยู่จนกว่าจะปิดหรือรีโหลดหน้านี้</div><button class="primary" data-act="close">เลือกสินค้าต่อ</button><button data-act="logout">ออกจากระบบ</button>`;
+const f=(n,l,x)=>`<label for="r-${n}">${l}<input id="r-${n}" name="${n}" value="${esc(reg[n])}" ${x||''}></label>`;
+return head('สมัครสมาชิก')+`<div class="note">หน้าตัวอย่าง ไม่มีการสร้างบัญชีจริง ข้อมูลไม่ถูกส่งหรือบันทึก กรุณาอย่าใช้รหัสผ่านจริง</div><form id="r" novalidate style="display:flex;flex-direction:column;gap:10px">${f('name','ชื่อ-นามสกุล')}${f('email','อีเมล','type="email"')}${f('tel','เบอร์โทร','inputmode="tel"')}${f('pw','รหัสผ่าน (อย่างน้อย 8 ตัว)','type="password" autocomplete="new-password"')}${f('pw2','ยืนยันรหัสผ่าน','type="password" autocomplete="new-password"')}<label class="agree"><input type="checkbox" name="agree" ${reg.agree?'checked':''}>ยอมรับข้อกำหนดการใช้งานและนโยบายความเป็นส่วนตัว (ตัวอย่าง)</label>${err?`<div class="err" role="alert">${err}</div>`:''}<button class="primary">สมัครสมาชิก (จำลอง)</button></form>`}
+function draw(){
+if(step=='reg'){$('#pane').innerHTML=regView();return}
+const t=totals();let h='';
+if(step=='done'){h=head('สั่งซื้อสำเร็จ (จำลอง)')+`<p>เลขที่คำสั่งซื้อ <b>${order.no}</b><br>ยอดรวม <b>${baht(order.total)}</b><br>วิธีชำระ ${PAY[order.pay]}<br>จัดส่งถึง ${esc(order.name)}</p><div class="note">นี่เป็นการสาธิต ไม่มีการตัดเงินและไม่มีการจัดส่งจริง</div><button class="primary" data-act="close">เลือกสินค้าต่อ</button>`}
+else if(!t.sub){h=head('ตะกร้า')+'<p>ยังไม่มีสินค้าในตะกร้า</p><button class="primary" data-act="close">เลือกสินค้า</button>'}
+else if(step=='cart'){h=head('ตะกร้า')+Object.entries(cart).map(([k,q])=>{const p=byId(k);return`<div class="row item"><div class="art thumb">${pic(p,ci(k))}</div><div style="flex:1;min-width:0"><b>${p.name}</b><br><small>สี${COL[cn(p.id,ci(k))][0]} · ${baht(p.price*q)}</small></div><div class="qty" style="white-space:nowrap"><button data-dec="${k}" aria-label="ลด">−</button><b>${q}</b><button data-add="${k}" aria-label="เพิ่ม">+</button></div></div>`}).join('')+sums(t)+'<button class="primary" data-act="checkout">ดำเนินการชำระเงิน</button>'}
+else{const f=(n,l,extra='')=>`<label for="${n}">${l}<input id="${n}" name="${n}" value="${esc(form[n])}" ${extra}></label>`;
+const info={promptpay:'ร้านจริงจะแสดง QR จากผู้ให้บริการรับชำระเงินตรงนี้ หน้าตัวอย่างนี้ไม่มี QR ให้สแกน',card:'ร้านจริงจะเปิดหน้ากรอกบัตรของผู้ให้บริการรับชำระเงิน หน้าตัวอย่างนี้ไม่รับข้อมูลบัตร',cod:'ชำระเงินสดเมื่อได้รับสินค้า'};
+h=head('ชำระเงิน')+`<div class="note">โหมดทดลอง ไม่มีการตัดเงิน และข้อมูลไม่ถูกส่งออกจากหน้านี้</div><button type="button" data-act="sample">กรอกข้อมูลตัวอย่าง</button><form id="f" novalidate style="display:flex;flex-direction:column;gap:10px">${f('name','ชื่อ-นามสกุล')}${f('tel','เบอร์โทร','inputmode="tel"')}<label for="addr">ที่อยู่จัดส่ง<textarea id="addr" name="addr" rows="3">${esc(form.addr)}</textarea></label>${f('zip','รหัสไปรษณีย์','inputmode="numeric" maxlength="5"')}<div class="pay">${Object.entries(PAY).map(([k,v])=>`<label><input type="radio" name="pay" value="${k}" ${k==pay?'checked':''}>${v}</label>`).join('')}<div class="note">${info[pay]}</div></div>${sums(t)}${err?`<div class="err" role="alert">${err}</div>`:''}<button class="primary">ยืนยันคำสั่งซื้อ (จำลอง)</button><button type="button" data-act="back">กลับไปตะกร้า</button></form>`}
+$('#pane').innerHTML=h}
+function toast(m){const e=$('#toast');e.textContent=m;e.hidden=false;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,1600)}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.add){const q=cart[d.add]||0;if(q>=10)return toast('สั่งได้สูงสุด 10 ชิ้นต่อรายการ');cart[d.add]=q+1;save();if($('#dlg').open)draw();else toast('ใส่ตะกร้าแล้ว')}
+else if(d.dec){if(--cart[d.dec]<1)delete cart[d.dec];save();draw()}
+else if(d.sw){const[id,i]=d.sw.split('-');sel[id]=+i;grid();$(`[data-sw="${d.sw}"]`).focus()}
+else if(d.cat){cat=d.cat;grid()}
+else if(b.id=='reg'){step='reg';err='';draw();$('#dlg').showModal()}
+else if(d.act=='logout'){member=null;form={};$('#reg').textContent='สมัครสมาชิก';draw()}
+else if(b.id=='open'){step='cart';err='';draw();$('#dlg').showModal()}
+else if(d.act=='close')$('#dlg').close();
+else if(d.act=='checkout'){step='pay';draw()}
+else if(d.act=='back'){step='cart';draw()}
+else if(d.act=='sample'){form={name:'สมชาย ตัวอย่าง',tel:'0800000000',addr:'99/9 ถนนตัวอย่าง เขตตัวอย่าง กรุงเทพมหานคร',zip:'10000'};err='';draw()}});
+$('#pane').addEventListener('input',e=>{if(e.target.name=='pay'){pay=e.target.value;draw();$(`[value="${pay}"]`).focus()}else if(step=='reg')reg[e.target.name]=e.target.type=='checkbox'?e.target.checked:e.target.value;else form[e.target.name]=e.target.value});
+$('#pane').addEventListener('submit',e=>{e.preventDefault();if(step=='reg'){const r=k=>(reg[k]||'').trim();
+err=!r('name')?'กรุณากรอกชื่อ-นามสกุล':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r('email'))?'รูปแบบอีเมลไม่ถูกต้อง':!/^0\d{8,9}$/.test(r('tel').replace(/[\s-]/g,''))?'เบอร์โทรต้องขึ้นต้นด้วย 0 และมี 9-10 หลัก':(reg.pw||'').length<8?'รหัสผ่านต้องมีอย่างน้อย 8 ตัว':reg.pw!==reg.pw2?'รหัสผ่านทั้งสองช่องไม่ตรงกัน':!reg.agree?'กรุณายอมรับข้อกำหนด':'';
+if(!err){member={name:r('name'),email:r('email'),tel:r('tel')};form={name:member.name,tel:member.tel};reg={};$('#reg').textContent='บัญชีของฉัน'}
+return draw()}
+const v=k=>(form[k]||'').trim();
+err=!v('name')?'กรุณากรอกชื่อ-นามสกุล':!/^0\d{8,9}$/.test(v('tel').replace(/[\s-]/g,''))?'เบอร์โทรต้องขึ้นต้นด้วย 0 และมี 9-10 หลัก':!v('addr')?'กรุณากรอกที่อยู่จัดส่ง':!/^\d{5}$/.test(v('zip'))?'รหัสไปรษณีย์ต้องเป็นตัวเลข 5 หลัก':'';
+if(err)return draw();
+order={no:'DEMO-'+Date.now().toString().slice(-6),total:totals().total,pay,name:v('name')};cart={};form={};step='done';save();draw()});
+$('#q').addEventListener('input',grid);$('#sort').addEventListener('change',grid);
+save();grid();
+</script>
